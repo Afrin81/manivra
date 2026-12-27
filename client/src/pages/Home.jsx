@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { slides, categories, products } from '../siteData'
-import ProductCard from '../components/ProductCard'
+import { slides, categories } from '../siteData'
+import ProductGrid from '../components/ProductGrid'
 
 const hide = (e) => (e.target.style.display = 'none')
 
@@ -73,9 +73,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal label="Just in" title="New arrivals">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {products.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        <ProductGrid />
       </Reveal>
 
       <Reveal label="Our story" title="Jewellery with a soul">

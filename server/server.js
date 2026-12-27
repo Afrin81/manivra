@@ -1,10 +1,8 @@
 import express from 'express'
 import cors from 'cors'
-import mongoose from 'mongoose'
-import dns from 'node:dns'
-
-// Use public DNS servers to find the database
-dns.setServers(['8.8.8.8', '1.1.1.1'])
+import { connectDB } from './db.js'
+import Category from './models/Category.js'
+import Product from './models/Product.js'
 
 const app = express()
 app.use(cors())
@@ -12,9 +10,24 @@ app.use(express.json())
 
 app.get('/', (req, res) => res.send('Manivra server is running'))
 
+app.get('/api/categories', async (req, res) => {
+  res.json(await Category.find().sort('createdAt'))
+})
+
+// /api/products  or  /api/products?category=rings
+app.get('/api/products', async (req, res) => {
+  const { category } = req.query
+  const filter = typeof category === 'string' ? { category } : {}
+  res.json(await Product.find(filter).sort('-createdAt'))
+})
+
+app.use((error, req, res, next) => {
+  console.error(error)
+  res.status(500).json({ message: 'Something went wrong' })
+})
+
 try {
-  await mongoose.connect(process.env.MONGO_URI)
-  console.log('Database connected')
+  await connectDB()
   app.listen(8000, () => console.log('Server on http://localhost:8000'))
 } catch (error) {
   console.error('Database connection failed:', error.message)
