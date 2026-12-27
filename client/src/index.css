@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf5ea;
+  --color-gold: #c5971f;
+  --color-espresso: #63111d;
+  --color-champagne: #f1e4d2;
+  --color-taupe: #8f6a64;
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
+body { background: var(--color-ivory); color: var(--color-espresso); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+.reveal.show { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---- Rich gold and animations ---- */
+:root { --gold-shine: linear-gradient(110deg, #9a6f0f, #d4af37 30%, #f8e7a1 50%, #d4af37 70%, #9a6f0f); }
+
+@keyframes shine { from { background-position: 200% 0; } to { background-position: 0 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+/* Offer bar and gold lines */
+p.bg-espresso { background-image: var(--gold-shine); background-size: 200% 100%; color: #4a0f18; font-weight: 500; animation: shine 6s linear infinite; }
+header { border-bottom: 1px solid #d4af37; box-shadow: 0 4px 20px rgb(154 111 15 / .10); }
+
+/* Banner: slow zoom and rising text */
+.transition-opacity.opacity-100 > img { animation: slowzoom 6s ease-out both; }
+.transition-opacity.opacity-100 h1 { animation: rise .9s .2s both; }
+.transition-opacity.opacity-100 a { animation: rise .9s .5s both; }
+.transition-opacity h1 + a { border: 1px solid #9a6f0f; }
+.transition-opacity > div > div { border: 1px solid #d4af37; outline: 1px solid #d4af37; outline-offset: -8px; }
+
+/* Gold shining button */
+a.bg-espresso { background-image: var(--gold-shine); background-size: 200% 100%; color: #4a0f18; font-weight: 500; }
+a.bg-espresso:hover { animation: shine 1.5s linear infinite; }
+
+/* Section titles with a gold line */
+.reveal h2::after { content: ''; display: block; width: 90px; height: 2px; margin: 12px auto 0; background: var(--gold-shine); background-size: 200% 100%; animation: shine 3s linear infinite; }
+
+/* Items appear one after another */
+.reveal.show .grid > * { animation: rise .8s backwards; }
+.reveal.show .grid > :nth-child(2) { animation-delay: .12s; }
+.reveal.show .grid > :nth-child(3) { animation-delay: .24s; }
+.reveal.show .grid > :nth-child(4) { animation-delay: .36s; }
+.reveal.show .grid > :nth-child(5) { animation-delay: .48s; }
+
+/* Hover glow on categories and products */
+.rounded-t-full, article > div:first-child { border: 1px solid #d4af37; transition: box-shadow .4s, transform .4s; }
+a.group:hover .rounded-t-full, article:hover > div:first-child { box-shadow: 0 14px 30px rgb(154 111 15 / .35); transform: translateY(-8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* ---- Warm champagne background ---- */
+body {
+  background-color: #f5ebdc;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgb(255 250 235 / .9), transparent 40%),
+    radial-gradient(circle at 90% 55%, rgb(212 175 55 / .18), transparent 40%),
+    radial-gradient(circle at 20% 90%, rgb(212 175 55 / .15), transparent 35%);
+  background-attachment: fixed;
+}
+header { background-color: rgb(251 244 230 / .94); }
+footer { background-color: #4a0f18; color: #f5ebdc; border-top: 2px solid #d4af37; }
+
+/* ---- Cinematic banner ---- */
+.hero-text { background: linear-gradient(90deg, rgb(48 6 12 / .78), rgb(48 6 12 / .35) 55%, transparent); }
+.hero-text > p { animation: rise .9s both; }
+
+/* ---- Cards pop up on scroll ---- */
+@keyframes pop { from { opacity: 0; transform: translateY(45px); } to { opacity: 1; transform: none; } }
+.reveal.show .grid > * { animation-name: pop; animation-duration: 1.8s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.reveal { transition-duration: 1.4s; }
+.reveal.show .grid > :nth-child(2) { animation-delay: .25s; }
+.reveal.show .grid > :nth-child(3) { animation-delay: .5s; }
+.reveal.show .grid > :nth-child(4) { animation-delay: .75s; }
+.reveal.show .grid > :nth-child(5) { animation-delay: 1s; }
