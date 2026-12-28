@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 're
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import CartPage from './pages/CartPage'
+import { CartProvider } from './cart'
 import ProductPage from './pages/ProductPage'
 import Category from './pages/Category'
 import Admin from './pages/Admin'
@@ -20,6 +22,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
+    <CartProvider>
     <BrowserRouter>
       <ScrollToTop />
       <Header />
@@ -28,11 +31,13 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
+          <Route path="/cart" element={<CartPage />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
       </main>
       <Footer />
     </BrowserRouter>
+    </CartProvider>
   )
 }

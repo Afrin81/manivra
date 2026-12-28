@@ -23,3 +23,6 @@ export const products = [
   image: `/images/p${i + 1}.jpg`,
   hoverImage: `/images/p${i + 1}b.jpg`,
 }))
+
+// Delivery charges in taka
+export const delivery = { insideDhaka: 70, outsideDhaka: 120 }
