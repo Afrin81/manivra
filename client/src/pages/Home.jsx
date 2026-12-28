@@ -73,7 +73,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal label="Just in" title="New arrivals">
-        <ProductGrid />
+        <ProductGrid limit={8} />
       </Reveal>
 
       <Reveal label="Our story" title="Jewellery with a soul">

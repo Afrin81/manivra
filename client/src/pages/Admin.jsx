@@ -25,6 +25,10 @@ export default function Admin() {
   const [form, setForm] = useState(empty)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState('all')
+  const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
 
   const fail = useCallback((error) => {
     if (error.status === 401) navigate('/admin/login', { replace: true })
@@ -45,6 +49,7 @@ export default function Admin() {
       await request(`/api/admin/products${form._id ? `/${form._id}` : ''}`, form._id ? 'PUT' : 'POST', form)
       setProducts(await request('/api/products'))
       setForm(empty)
+      setOpen(false)
       setMessage('Saved')
     } catch (error) { fail(error) }
     setBusy(false)
@@ -56,12 +61,14 @@ export default function Admin() {
       await request(`/api/admin/products/${product._id}`, 'DELETE')
       setProducts(await request('/api/products'))
       setForm(empty)
+      setOpen(false)
       setMessage('Deleted')
     } catch (error) { fail(error) }
   }
 
   function edit(p) {
     setForm({ ...empty, ...p, oldPrice: p.oldPrice ?? '' })
+    setOpen(true)
     setMessage('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -75,46 +82,102 @@ export default function Admin() {
     </label>
   )
 
+  const low = (p) => p.stock <= 3
+  const found = products.filter((p) =>
+    (tab === 'all' || (tab === 'low' ? low(p) : p.category === tab)) &&
+    p.name.toLowerCase().includes(search.trim().toLowerCase()))
+  const pages = Math.max(1, Math.ceil(found.length / 10))
+  const current = Math.min(page, pages)
+  const tabs = [
+    ['all', 'All', products.length],
+    ...categories.map((c) => [c.slug, c.name, products.filter((p) => p.category === c.slug).length]),
+    ['low', 'Low stock', products.filter(low).length],
+  ]
+
+  function add() {
+    setForm({ ...empty, category: categories.some((c) => c.slug === tab) ? tab : '' })
+    setMessage('')
+    setOpen(true)
+  }
+
+  function close() {
+    setForm(empty)
+    setOpen(false)
+  }
+
   return (
     <section className="mx-auto max-w-4xl px-4 py-12">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-4xl">Products</h1>
-        <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login') }}>Log out</button>
-      </div>
-
-      <form onSubmit={save} className="mt-6 grid gap-3 sm:grid-cols-2">
-        {input('name')}
-        <label className="block text-sm">Category
-          <select required value={form.category} className={field} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-            <option value="">Choose…</option>
-            {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
-          </select>
-        </label>
-        {input('price', 'number')}
-        {input('oldPrice', 'number', false)}
-        {input('stock', 'number')}
-        {[['image', 'Main photo'], ['hoverImage', 'Second photo (shows on hover)']].map(([key, label]) => (
-          <PhotoInput key={key} label={label} value={form[key]} category={form.category} request={request}
-            onUpload={(url) => setForm((f) => ({ ...f, [key]: url }))} onBusy={setBusy} onError={setMessage} />
-        ))}
-        <div className="flex items-end gap-4">
-          <button disabled={busy} className="cursor-pointer bg-espresso px-6 py-2 text-ivory">{form._id ? 'Update product' : 'Add product'}</button>
-          {form._id && <button type="button" className="cursor-pointer underline" onClick={() => setForm(empty)}>Cancel</button>}
+        <div className="flex items-center gap-5">
+          {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
+          <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login') }}>Log out</button>
         </div>
-      </form>
-      {message && <p role="status" className="mt-4">{message}</p>}
+      </div>
+      {message && <p role="status" className="mt-4 border border-gold bg-white p-3">{message}</p>}
 
-      <ul className="mt-10 divide-y divide-gold border-y border-gold">
-        {products.map((p) => (
-          <li key={p._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-            <span>{p.name} · {p.category} · ৳{p.price} · stock {p.stock}</span>
-            <span className="flex gap-4">
-              <button className="cursor-pointer underline" onClick={() => edit(p)}>Edit</button>
-              <button className="cursor-pointer underline" onClick={() => remove(p)}>Delete</button>
+      {open && (
+        <form onSubmit={save} className="mt-6 grid gap-3 border border-gold p-4 sm:grid-cols-2">
+          <h2 className="font-display text-2xl sm:col-span-2">{form._id ? 'Edit product' : 'New product'}</h2>
+          {input('name')}
+          <label className="block text-sm">Category
+            <select required value={form.category} className={field} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+              <option value="">Choose…</option>
+              {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+            </select>
+          </label>
+          {input('price', 'number')}
+          {input('oldPrice', 'number', false)}
+          {input('stock', 'number')}
+          <div className="grid grid-cols-2 gap-3 sm:col-span-2">
+            {[['image', 'Main photo'], ['hoverImage', 'Second photo (shows on hover)']].map(([key, label]) => (
+              <PhotoInput key={key} label={label} value={form[key]} category={form.category} request={request}
+                onUpload={(url) => setForm((f) => ({ ...f, [key]: url }))} onBusy={setBusy} onError={setMessage} />
+            ))}
+          </div>
+          <div className="flex items-center gap-5">
+            <button disabled={busy} className="cursor-pointer bg-espresso px-6 py-2 text-ivory">{busy ? 'Please wait…' : form._id ? 'Update product' : 'Save product'}</button>
+            <button type="button" className="cursor-pointer underline" onClick={close}>Cancel</button>
+          </div>
+        </form>
+      )}
+
+      <div className="mt-8 flex flex-wrap gap-2">
+        {tabs.map(([key, label, count]) => (
+          <button key={key} onClick={() => { setTab(key); setPage(1) }}
+            className={`cursor-pointer border border-gold px-3 py-1.5 text-sm ${tab === key ? 'bg-espresso text-ivory' : 'bg-white'}`}>
+            {label} ({count})
+          </button>
+        ))}
+      </div>
+      <input type="search" placeholder="Search by product name" aria-label="Search by product name" value={search}
+        className={`${field} mt-4`} onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
+
+      <ul className="mt-4 divide-y divide-gold border border-gold bg-white">
+        {found.slice((current - 1) * 10, current * 10).map((p) => (
+          <li key={p._id} className="flex flex-wrap items-center gap-4 p-3">
+            <img src={p.image || undefined} alt="" className="h-16 w-14 bg-champagne object-cover" />
+            <div className="min-w-40 flex-1">
+              <p className="font-medium">{p.name}</p>
+              <p className="text-sm capitalize">{p.category} · ৳{p.price}</p>
+            </div>
+            <span className={`px-2 py-1 text-xs ${low(p) ? 'bg-espresso text-ivory' : 'bg-champagne'}`}>
+              {p.stock === 0 ? 'Sold out' : `${p.stock} in stock`}
             </span>
+            <button className="cursor-pointer border border-gold px-3 py-1 text-sm" onClick={() => edit(p)}>Edit</button>
+            <button className="cursor-pointer text-sm underline" onClick={() => remove(p)}>Delete</button>
           </li>
         ))}
+        {!found.length && <li className="p-6 text-center">No products found.</li>}
       </ul>
+
+      {pages > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-5 text-sm">
+          <button disabled={current === 1} className="cursor-pointer underline disabled:opacity-40" onClick={() => setPage(current - 1)}>Previous</button>
+          <span>Page {current} of {pages}</span>
+          <button disabled={current === pages} className="cursor-pointer underline disabled:opacity-40" onClick={() => setPage(current + 1)}>Next</button>
+        </div>
+      )}
     </section>
   )
 }

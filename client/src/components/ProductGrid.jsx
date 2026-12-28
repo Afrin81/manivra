@@ -1,7 +1,7 @@
 import { useProducts } from '../api'
 import ProductCard from './ProductCard'
 
-export default function ProductGrid({ category }) {
+export default function ProductGrid({ category, limit }) {
   const { products, loading, failed } = useProducts(category)
 
   if (loading) return <p className="text-center">Loading products…</p>
@@ -10,7 +10,7 @@ export default function ProductGrid({ category }) {
 
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {products.map((p) => <ProductCard key={p._id} product={p} />)}
+      {products.slice(0, limit).map((p) => <ProductCard key={p._id} product={p} />)}
     </div>
   )
 }
