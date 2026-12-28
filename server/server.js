@@ -4,11 +4,15 @@ import { connectDB } from './db.js'
 import Category from './models/Category.js'
 import Product from './models/Product.js'
 import authRouter from './routes/auth.js'
+import adminProducts from './routes/products.js'
+import uploads from './routes/uploads.js'
 
 const app = express()
 app.use(cors())
 app.use(express.json())
 app.use('/api/auth', authRouter)
+app.use('/api/admin/products', adminProducts)
+app.use('/api/admin/uploads', uploads)
 
 app.get('/', (req, res) => res.send('Manivra server is running'))
 
