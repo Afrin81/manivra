@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 const hide = (e) => (e.target.style.display = 'none')
 
 // Products added after this date are marked New
@@ -6,6 +7,7 @@ const newSince = Date.now() - 30 * 24 * 60 * 60 * 1000
 export default function ProductCard({ product: p }) {
   const off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0
   return (
+    <Link to={`/product/${p._id}`} className="block">
     <article className="group transition active:scale-[0.98]">
       <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
         <img src={p.image} alt={p.name} onError={hide}
@@ -24,5 +26,6 @@ export default function ProductCard({ product: p }) {
       <h3 className="mt-3 font-display text-xl">{p.name}</h3>
       <p>৳{p.price} {off > 0 && <s className="ml-2 text-sm text-taupe">৳{p.oldPrice}</s>}</p>
     </article>
+    </Link>
   )
 }

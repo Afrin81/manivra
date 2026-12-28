@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
 
-const empty = { name: '', category: '', price: '', oldPrice: '', stock: '', image: '', hoverImage: '' }
+const empty = { description: '', sizes: '', name: '', category: '', price: '', oldPrice: '', stock: '', image: '', hoverImage: '' }
 const labels = { name: 'Product name', price: 'Price (৳)', oldPrice: 'Old price (optional)', stock: 'Stock' }
 const field = 'w-full border border-gold bg-white px-3 py-2'
 
@@ -77,7 +77,7 @@ export default function Admin() {
   }
 
   function edit(p) {
-    setForm({ ...empty, ...p, oldPrice: p.oldPrice ?? '' })
+    setForm({ ...empty, ...p, oldPrice: p.oldPrice ?? '', sizes: (p.sizes ?? []).join(', ') })
     show()
     setMessage('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -134,6 +134,12 @@ export default function Admin() {
           {input('price', 'number')}
           {input('oldPrice', 'number', false)}
           {input('stock', 'number')}
+          <label className="block text-sm sm:col-span-2">Sizes (optional, separate with commas, e.g. 2.4, 2.6)
+            <input value={form.sizes} className={field} onChange={(e) => setForm({ ...form, sizes: e.target.value })} />
+          </label>
+          <label className="block text-sm sm:col-span-2">Description (optional)
+            <textarea rows="4" maxLength="3000" value={form.description} className={field} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          </label>
           <div className="grid grid-cols-2 gap-3 sm:col-span-2">
             {[['image', 'Main photo'], ['hoverImage', 'Second photo (shows on hover)']].map(([key, label]) => (
               <PhotoInput key={key} label={label} value={form[key]} category={form.category} request={request}

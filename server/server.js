@@ -27,6 +27,12 @@ app.get('/api/products', async (req, res) => {
   res.json(await Product.find(filter).sort('-createdAt'))
 })
 
+app.get('/api/products/:id', async (req, res) => {
+  const product = /^[a-f0-9]{24}$/i.test(req.params.id) ? await Product.findById(req.params.id) : null
+  if (!product) return res.status(404).json({ message: 'Product not found' })
+  res.json(product)
+})
+
 app.use((error, req, res, next) => {
   console.error(error)
   res.status(500).json({ message: 'Something went wrong' })

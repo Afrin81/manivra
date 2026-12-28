@@ -20,7 +20,9 @@ async function readProduct(body = {}) {
   if (!(price > 0)) return { error: 'Price must be more than 0' }
   if (oldPrice !== null && !(oldPrice >= price)) return { error: 'Old price cannot be less than price' }
   if (!Number.isInteger(stock) || stock < 0) return { error: 'Stock must be 0 or more' }
-  return { data: { name, category, price, oldPrice, stock, image: String(body.image ?? ''), hoverImage: String(body.hoverImage ?? '') } }
+  const description = String(body.description ?? '').trim().slice(0, 3000)
+  const sizes = String(body.sizes ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  return { data: { description, sizes, name, category, price, oldPrice, stock, image: String(body.image ?? ''), hoverImage: String(body.hoverImage ?? '') } }
 }
 
 // Remove photos that no product uses any more
