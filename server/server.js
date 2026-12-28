@@ -3,10 +3,12 @@ import cors from 'cors'
 import { connectDB } from './db.js'
 import Category from './models/Category.js'
 import Product from './models/Product.js'
+import authRouter from './routes/auth.js'
 
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.use('/api/auth', authRouter)
 
 app.get('/', (req, res) => res.send('Manivra server is running'))
 
