@@ -51,7 +51,9 @@ export default function CartPage() {
       </ul>
       <p className="mt-6 text-right text-2xl">Subtotal: ৳{total}</p>
       <p className="mt-2 text-right text-sm">Delivery: ৳{delivery.insideDhaka} inside Dhaka, ৳{delivery.outsideDhaka} outside Dhaka</p>
-      <p className="mt-6 text-right text-sm">Checkout is coming next.</p>
+      <div className="mt-6 text-right">
+        <Link to="/checkout" className="inline-block bg-espresso px-10 py-3 text-ivory">Checkout</Link>
+      </div>
     </section>
   )
 }

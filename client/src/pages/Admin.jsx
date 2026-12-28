@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
 
@@ -116,6 +116,7 @@ export default function Admin() {
         <h1 className="font-display text-4xl">Products</h1>
         <div className="flex items-center gap-5">
           {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
+          <Link to="/admin/orders" className="underline">Orders</Link>
           <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login', { replace: true }) }}>Log out</button>
         </div>
       </div>

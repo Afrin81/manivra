@@ -6,6 +6,8 @@ import Product from './models/Product.js'
 import authRouter from './routes/auth.js'
 import adminProducts from './routes/products.js'
 import uploads from './routes/uploads.js'
+import orders from './routes/orders.js'
+import adminOrders from './routes/adminOrders.js'
 
 const app = express()
 app.use(cors())
@@ -13,6 +15,8 @@ app.use(express.json())
 app.use('/api/auth', authRouter)
 app.use('/api/admin/products', adminProducts)
 app.use('/api/admin/uploads', uploads)
+app.use('/api/orders', orders)
+app.use('/api/admin/orders', adminOrders)
 
 app.get('/', (req, res) => res.send('Manivra server is running'))
 

@@ -4,10 +4,13 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
+import OrderSuccess from './pages/OrderSuccess'
 import { CartProvider } from './cart'
 import ProductPage from './pages/ProductPage'
 import Category from './pages/Category'
 import Admin from './pages/Admin'
+import AdminOrders from './pages/AdminOrders'
 import AdminLogin from './pages/AdminLogin'
 
 // Start new pages at the top, but not when going Back
@@ -32,7 +35,10 @@ export default function App() {
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
       </main>

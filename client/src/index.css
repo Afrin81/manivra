@@ -83,3 +83,9 @@ footer { background-color: #4a0f18; color: #f5ebdc; border-top: 2px solid #d4af3
 .reveal.show .grid > :nth-child(3) { animation-delay: .5s; }
 .reveal.show .grid > :nth-child(4) { animation-delay: .75s; }
 .reveal.show .grid > :nth-child(5) { animation-delay: 1s; }
+
+/* ---- Printing the order slip ---- */
+@media print {
+  header, footer, p.bg-espresso, .no-print { display: none !important; }
+  body { background: #fff; }
+}
