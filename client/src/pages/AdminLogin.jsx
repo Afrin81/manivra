@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 
 export default function AdminLogin() {
@@ -23,13 +23,16 @@ export default function AdminLogin() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.message)
       localStorage.setItem('adminToken', data.token)
-      navigate('/admin')
+      navigate('/admin', { replace: true })
     } catch (error) {
       setMessage(error.message)
     } finally {
       setBusy(false)
     }
   }
+
+  // Already logged in: go straight to the admin panel
+  if (localStorage.getItem('adminToken')) return <Navigate to="/admin" replace />
 
   const field = 'w-full border border-gold bg-white px-4 py-3'
   return (

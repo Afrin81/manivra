@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
 
@@ -25,14 +25,17 @@ export default function Admin() {
   const [form, setForm] = useState(empty)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
-  const [open, setOpen] = useState(false)
+  // The open form is a history step, so the Back button closes it
+  const open = Boolean(useLocation().state?.editing)
   const [tab, setTab] = useState('all')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
 
   const fail = useCallback((error) => {
-    if (error.status === 401) navigate('/admin/login', { replace: true })
-    else setMessage(error.message)
+    if (error.status === 401) {
+      localStorage.removeItem('adminToken')
+      navigate('/admin/login', { replace: true })
+    } else setMessage(error.message)
   }, [navigate])
 
   useEffect(() => {
@@ -48,8 +51,7 @@ export default function Admin() {
     try {
       await request(`/api/admin/products${form._id ? `/${form._id}` : ''}`, form._id ? 'PUT' : 'POST', form)
       setProducts(await request('/api/products'))
-      setForm(empty)
-      setOpen(false)
+      close()
       setMessage('Saved')
     } catch (error) { fail(error) }
     setBusy(false)
@@ -60,15 +62,23 @@ export default function Admin() {
     try {
       await request(`/api/admin/products/${product._id}`, 'DELETE')
       setProducts(await request('/api/products'))
-      setForm(empty)
-      setOpen(false)
+      close()
       setMessage('Deleted')
     } catch (error) { fail(error) }
   }
 
+  function show() {
+    if (!open) navigate('/admin', { state: { editing: true } })
+  }
+
+  function close() {
+    setForm(empty)
+    if (open) navigate(-1)
+  }
+
   function edit(p) {
     setForm({ ...empty, ...p, oldPrice: p.oldPrice ?? '' })
-    setOpen(true)
+    show()
     setMessage('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -97,12 +107,7 @@ export default function Admin() {
   function add() {
     setForm({ ...empty, category: categories.some((c) => c.slug === tab) ? tab : '' })
     setMessage('')
-    setOpen(true)
-  }
-
-  function close() {
-    setForm(empty)
-    setOpen(false)
+    show()
   }
 
   return (
@@ -111,7 +116,7 @@ export default function Admin() {
         <h1 className="font-display text-4xl">Products</h1>
         <div className="flex items-center gap-5">
           {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
-          <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login') }}>Log out</button>
+          <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login', { replace: true }) }}>Log out</button>
         </div>
       </div>
       {message && <p role="status" className="mt-4 border border-gold bg-white p-3">{message}</p>}
