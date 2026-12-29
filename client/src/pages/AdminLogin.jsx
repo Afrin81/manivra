@@ -23,7 +23,7 @@ export default function AdminLogin() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.message)
       localStorage.setItem('adminToken', data.token)
-      navigate('/admin', { replace: true })
+      navigate('/admin/dashboard', { replace: true })
     } catch (error) {
       setMessage(error.message)
     } finally {
@@ -32,7 +32,7 @@ export default function AdminLogin() {
   }
 
   // Already logged in: go straight to the admin panel
-  if (localStorage.getItem('adminToken')) return <Navigate to="/admin" replace />
+  if (localStorage.getItem('adminToken')) return <Navigate to="/admin/dashboard" replace />
 
   const field = 'w-full border border-gold bg-white px-4 py-3'
   return (

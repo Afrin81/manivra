@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useCategories } from '../categories'
 import { useSettings } from '../settings'
 import ProductGrid from '../components/ProductGrid'
+import ProductCard from '../components/ProductCard'
+import { useProducts } from '../api'
 
 const hide = (e) => (e.target.style.display = 'none')
 
@@ -26,8 +28,9 @@ function Reveal({ label, title, children }) {
 }
 
 export default function Home() {
-  const { slides } = useSettings()
+  const { slides, content } = useSettings()
   const { categories } = useCategories()
+  const best = useProducts().products.filter((p) => p.bestSeller).slice(0, 8)
   const [index, setCurrent] = useState(0)
   const current = index % slides.length
   useEffect(() => {
@@ -58,9 +61,7 @@ export default function Home() {
       </div>
 
       <ul className="grid gap-3 bg-espresso px-4 py-5 text-center text-[#f8e7a1] sm:grid-cols-3">
-        <li>✦ Cash on Delivery</li>
-        <li>✦ Delivery all over Bangladesh</li>
-        <li>✦ Elegant designs for every occasion</li>
+        {content.highlights.split('\n').filter(Boolean).map((line) => <li key={line}>✦ {line}</li>)}
       </ul>
 
       <Reveal label="Find your style" title="Shop by category">
@@ -76,19 +77,47 @@ export default function Home() {
         </div>
       </Reveal>
 
+      {best.length > 0 && (
+        <Reveal label="Most loved" title="Best sellers">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {best.map((p) => <ProductCard key={p._id} product={p} />)}
+          </div>
+        </Reveal>
+      )}
+
       <Reveal label="Just in" title="New arrivals">
         <ProductGrid limit={8} />
       </Reveal>
 
-      <Reveal label="Our story" title="Jewellery with a soul">
-        <div className="grid items-center gap-8 bg-espresso p-6 text-ivory md:grid-cols-2 md:p-12">
-          <div className="h-96 overflow-hidden border border-[#d4af37]">
-            <img src="/images/p1.jpg" alt="Necklace worn with a saree" onError={hide} className="h-full w-full object-cover transition duration-1000 hover:scale-110" />
+      <Reveal label="Our story" title={content.storyTitle}>
+        <div className="grid items-center gap-14 md:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="rounded-t-full border border-gold p-3">
+              <div className="aspect-[3/4] overflow-hidden rounded-t-full bg-champagne">
+                <img src={content.storyImage || undefined} alt="" onError={hide} className="h-full w-full object-cover transition duration-[1.5s] hover:scale-110" />
+              </div>
+            </div>
+            <svg viewBox="0 0 120 120" aria-hidden="true" className="seal absolute -bottom-8 -right-3 h-32 w-32 rounded-full bg-espresso shadow-xl">
+              <path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none" />
+              <text fill="#f8e7a1" fontSize="10.5"><textPath href="#ring" textLength="272">✦ CHOSEN WITH LOVE ✦ MANIVRA</textPath></text>
+              <text x="60" y="69" textAnchor="middle" fill="#d4af37" fontSize="26">✦</text>
+            </svg>
           </div>
           <div className="text-center md:text-left">
-            <p className="font-display text-3xl italic text-[#f8e7a1]">For the moments you want to remember.</p>
-            <p className="mt-4">Necklaces, bangles, earrings, rings and bracelets, chosen to make every day feel a little more special.</p>
-            <Link to="/category/necklace" className="mt-6 inline-block bg-espresso px-8 py-3">Explore necklaces</Link>
+            <span aria-hidden="true" className="font-display text-8xl leading-none text-gold">“</span>
+            <p className="-mt-6 font-display text-4xl italic leading-tight md:text-5xl">{content.storyQuote}</p>
+            <p className="mt-6 leading-relaxed">{content.storyText}</p>
+            <ul className="mt-8 border-t border-gold">
+              {categories.slice(0, 5).map((c, i) => (
+                <li key={c.slug} className="border-b border-gold">
+                  <Link to={`/category/${c.slug}`} className="group flex items-center gap-4 py-3 transition-all hover:bg-champagne hover:px-3">
+                    <span className="text-xs text-gold">0{i + 1}</span>
+                    <span className="font-display text-2xl">{c.name}</span>
+                    <span className="ml-auto transition group-hover:translate-x-2">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Reveal>

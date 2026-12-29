@@ -18,4 +18,20 @@ router.put('/', requireAdmin, async (req, res) => {
   res.json(await Settings.findOneAndUpdate({}, data, { upsert: true, returnDocument: 'after' }))
 })
 
+router.put('/content', requireAdmin, async (req, res) => {
+  const body = req.body ?? {}
+  const text = (value, max) => String(value ?? '').trim().slice(0, max)
+  const content = {}
+  const keys = ['logo', 'phone', 'email', 'facebook', 'instagram', 'address', 'footerNote', 'highlights', 'storyTitle', 'storyQuote', 'storyText', 'storyImage']
+  for (const key of keys) content[key] = text(body[key], 600)
+  for (const key of ['facebook', 'instagram']) {
+    if (content[key] && !content[key].startsWith('https://')) return res.status(400).json({ message: 'Social links must start with https://' })
+  }
+  content.pages = {}
+  for (const key of ['about', 'contact', 'returns', 'privacy', 'terms']) {
+    content.pages[key] = { title: text(body.pages?.[key]?.title, 60), text: text(body.pages?.[key]?.text, 5000) }
+  }
+  res.json(await Settings.findOneAndUpdate({}, { content }, { upsert: true, returnDocument: 'after' }))
+})
+
 export default router

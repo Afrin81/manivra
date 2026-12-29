@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import AdminDashboard from './pages/AdminDashboard'
+import AdminContent from './pages/AdminContent'
 import AdminCategories from './pages/AdminCategories'
 import { CategoriesProvider } from './categories'
 import AccountPage from './pages/AccountPage'
@@ -32,6 +34,17 @@ function ScrollToTop() {
   return null
 }
 
+// The shop header and footer are not shown in the admin panel
+function ShopOnly({ children }) {
+  return useLocation().pathname.startsWith('/admin') ? null : children
+}
+
+function Main({ children }) {
+  const { pathname } = useLocation()
+  const sidebar = pathname.startsWith('/admin') && pathname !== '/admin/login'
+  return <main className={sidebar ? 'min-h-screen lg:pl-60' : ''}>{children}</main>
+}
+
 export default function App() {
   return (
     <CategoriesProvider>
@@ -40,13 +53,15 @@ export default function App() {
     <CartProvider>
     <BrowserRouter>
       <ScrollToTop />
-      <Header />
-      <main>
+      <ShopOnly><Header /></ShopOnly>
+      <Main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/content" element={<AdminContent />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
@@ -61,8 +76,8 @@ export default function App() {
           <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
-      </main>
-      <Footer />
+      </Main>
+      <ShopOnly><Footer /></ShopOnly>
     </BrowserRouter>
     </CartProvider>
     </WishlistProvider>

@@ -89,3 +89,8 @@ footer { background-color: #4a0f18; color: #f5ebdc; border-top: 2px solid #d4af3
   header, footer, p.bg-espresso, .no-print { display: none !important; }
   body { background: #fff; }
 }
+
+/* ---- Story seal ---- */
+@keyframes turn { to { transform: rotate(360deg); } }
+.seal { animation: turn 20s linear infinite !important; }
+@media (prefers-reduced-motion: reduce) { .seal { animation: none !important; } }

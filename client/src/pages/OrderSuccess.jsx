@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { shop } from '../siteData'
+import { useSettings } from '../settings'
 
 export default function OrderSuccess() {
   const { state: order } = useLocation()
+  const { content } = useSettings()
   const slip = useRef(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -41,7 +43,7 @@ export default function OrderSuccess() {
       <div ref={slip} className="border border-gold bg-white p-6">
         <div className="flex justify-between gap-4 border-b border-gold pb-4">
           <div>
-            <img src="/images/logo.png" alt={shop.name} className="h-20" />
+            <img src={content.logo} alt={shop.name} className="h-20" />
           </div>
           <div className="text-right text-sm">
             <h1 className="font-display text-2xl">Order slip</h1>

@@ -20,7 +20,7 @@ export default function Header() {
   const { count } = useCart()
   const { categories } = useCategories()
   const { ids } = useWishlist()
-  const { offer } = useSettings()
+  const { offer, content } = useSettings()
   const navigate = useNavigate()
   const [hasLogo, setHasLogo] = useState(true)
   return (
@@ -30,7 +30,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-1.5">
           <Link to="/" aria-label={shop.name} className="block">
             {hasLogo ? (
-              <img src="/images/logo.png" alt={shop.name} onError={() => setHasLogo(false)}
+              <img src={content.logo} alt={shop.name} onError={() => setHasLogo(false)}
                 className="h-14 w-auto transition duration-300 hover:scale-105 md:h-[68px]" />
             ) : (
               <span className="font-display text-4xl">{shop.name}</span>
