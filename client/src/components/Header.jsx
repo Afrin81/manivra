@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart'
+import { useSettings } from '../settings'
 import { shop, categories } from '../siteData'
 
 const linkStyle = 'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gold after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100'
@@ -15,12 +16,13 @@ const icons = {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { count } = useCart()
+  const { offer } = useSettings()
   const navigate = useNavigate()
   const [note, setNote] = useState('')
   const [hasLogo, setHasLogo] = useState(true)
   return (
     <>
-      <p className="bg-espresso px-4 py-2 text-center text-sm text-ivory">{shop.offer}</p>
+      <p className="bg-espresso px-4 py-2 text-center text-sm text-ivory">{offer}</p>
       <header className="sticky top-0 z-20 border-b border-champagne bg-ivory/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-1.5">
           <Link to="/" aria-label={shop.name} className="block">

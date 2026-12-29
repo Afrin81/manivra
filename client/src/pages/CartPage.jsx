@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { API } from '../api'
 import { useCart } from '../cart'
-import { delivery } from '../siteData'
+import { useSettings } from '../settings'
 
 export default function CartPage() {
   const { items, setItems, setQty, remove } = useCart()
+  const { inside, outside } = useSettings()
   const total = items.reduce((sum, i) => sum + i.price * i.qty, 0)
 
   // Get the latest price and stock from the database
@@ -50,7 +51,7 @@ export default function CartPage() {
         ))}
       </ul>
       <p className="mt-6 text-right text-2xl">Subtotal: ৳{total}</p>
-      <p className="mt-2 text-right text-sm">Delivery: ৳{delivery.insideDhaka} inside Dhaka, ৳{delivery.outsideDhaka} outside Dhaka</p>
+      <p className="mt-2 text-right text-sm">Delivery: ৳{inside} inside Dhaka, ৳{outside} outside Dhaka</p>
       <div className="mt-6 text-right">
         <Link to="/checkout" className="inline-block bg-espresso px-10 py-3 text-ivory">Checkout</Link>
       </div>

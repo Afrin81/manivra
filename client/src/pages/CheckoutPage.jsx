@@ -2,16 +2,17 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import { useCart } from '../cart'
-import { delivery } from '../siteData'
+import { useSettings } from '../settings'
 
 export default function CheckoutPage() {
   const { items, setItems } = useCart()
+  const { inside, outside } = useSettings()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', phone: '', address: '', area: 'inside', note: '' })
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0)
-  const charge = form.area === 'inside' ? delivery.insideDhaka : delivery.outsideDhaka
+  const charge = form.area === 'inside' ? inside : outside
   const field = 'mt-1 w-full border border-gold bg-white px-3 py-3'
   const change = (key) => (e) => setForm({ ...form, [key]: e.target.value })
 
@@ -46,8 +47,8 @@ export default function CheckoutPage() {
         <label className="block">Full address<textarea required minLength="10" rows="3" autoComplete="street-address" value={form.address} onChange={change('address')} className={field} /></label>
         <label className="block">Delivery area
           <select value={form.area} onChange={change('area')} className={field}>
-            <option value="inside">Inside Dhaka (৳{delivery.insideDhaka})</option>
-            <option value="outside">Outside Dhaka (৳{delivery.outsideDhaka})</option>
+            <option value="inside">Inside Dhaka (৳{inside})</option>
+            <option value="outside">Outside Dhaka (৳{outside})</option>
           </select>
         </label>
         <label className="block">Order note (optional)<input value={form.note} onChange={change('note')} className={field} /></label>

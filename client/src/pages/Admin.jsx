@@ -117,6 +117,7 @@ export default function Admin() {
         <div className="flex items-center gap-5">
           {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
           <Link to="/admin/orders" className="underline">Orders</Link>
+          <Link to="/admin/settings" className="underline">Settings</Link>
           <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login', { replace: true }) }}>Log out</button>
         </div>
       </div>

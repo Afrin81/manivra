@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import Order, { Counter } from '../models/Order.js'
 import Product from '../models/Product.js'
+import Settings from '../models/Settings.js'
 import { sendToSheet } from '../sheet.js'
 
 const DELIVERY = { inside: 70, outside: 120 }
@@ -41,7 +42,8 @@ router.post('/', limiter, async (req, res) => {
       }
     }
     const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0)
-    const deliveryCharge = DELIVERY[body.area]
+    const saved = await Settings.findOne()
+    const deliveryCharge = saved?.[body.area] ?? DELIVERY[body.area]
     const counter = await Counter.findByIdAndUpdate('order', { $inc: { value: 1 } }, { upsert: true, returnDocument: 'after' })
     const order = await Order.create({
       orderNo: counter.value, name, phone, address, note: text(body.note, 300), area: body.area,

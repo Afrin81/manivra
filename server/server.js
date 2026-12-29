@@ -7,15 +7,19 @@ import authRouter from './routes/auth.js'
 import adminProducts from './routes/products.js'
 import uploads from './routes/uploads.js'
 import orders from './routes/orders.js'
+import settings from './routes/settings.js'
 import adminOrders from './routes/adminOrders.js'
 
 const app = express()
-app.use(cors())
+app.set('trust proxy', 1) // the host sits in front of the server
+// Online, only your own website may call the server
+app.use(cors({ origin: process.env.CLIENT_URL || true }))
 app.use(express.json())
 app.use('/api/auth', authRouter)
 app.use('/api/admin/products', adminProducts)
 app.use('/api/admin/uploads', uploads)
 app.use('/api/orders', orders)
+app.use('/api/settings', settings)
 app.use('/api/admin/orders', adminOrders)
 
 app.get('/', (req, res) => res.send('Manivra server is running'))
@@ -44,7 +48,8 @@ app.use((error, req, res, next) => {
 
 try {
   await connectDB()
-  app.listen(8000, () => console.log('Server on http://localhost:8000'))
+  const port = process.env.PORT || 8000
+  app.listen(port, () => console.log(`Server on http://localhost:${port}`))
 } catch (error) {
   console.error('Database connection failed:', error.message)
   process.exit(1)

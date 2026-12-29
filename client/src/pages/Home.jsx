@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { slides, categories } from '../siteData'
+import { categories } from '../siteData'
+import { useSettings } from '../settings'
 import ProductGrid from '../components/ProductGrid'
 
 const hide = (e) => (e.target.style.display = 'none')
@@ -25,17 +26,19 @@ function Reveal({ label, title, children }) {
 }
 
 export default function Home() {
-  const [current, setCurrent] = useState(0)
+  const { slides } = useSettings()
+  const [index, setCurrent] = useState(0)
+  const current = index % slides.length
   useEffect(() => {
     const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 5000)
     return () => clearTimeout(timer)
-  }, [current])
+  }, [current, slides.length])
 
   return (
     <>
       <div className="relative h-[68vh] min-h-[26rem] overflow-hidden bg-champagne">
         {slides.map((s, i) => (
-          <div key={s.title} inert={i !== current}
+          <div key={i} inert={i !== current}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === current ? 'opacity-100' : 'opacity-0'}`}>
             <img src={s.image} alt="" onError={hide} className="h-full w-full object-cover" />
             <div className="hero-text absolute inset-0 flex flex-col items-start justify-center px-6 md:px-24">
@@ -47,7 +50,7 @@ export default function Home() {
         ))}
         <div className="absolute bottom-5 flex w-full justify-center gap-2">
           {slides.map((s, i) => (
-            <button key={s.title} aria-label={`Slide ${i + 1}`} onClick={() => setCurrent(i)}
+            <button key={i} aria-label={`Slide ${i + 1}`} onClick={() => setCurrent(i)}
               className={`h-1.5 transition-all ${i === current ? 'w-8 bg-gold' : 'w-4 bg-taupe'}`} />
           ))}
         </div>
