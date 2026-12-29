@@ -52,8 +52,8 @@ a.bg-espresso:hover { animation: shine 1.5s linear infinite; }
 .reveal.show .grid > :nth-child(5) { animation-delay: .48s; }
 
 /* Hover glow on categories and products */
-.rounded-t-full, article > div:first-child { border: 1px solid #d4af37; transition: box-shadow .4s, transform .4s; }
-a.group:hover .rounded-t-full, article:hover > div:first-child { box-shadow: 0 14px 30px rgb(154 111 15 / .35); transform: translateY(-8px); }
+.rounded-t-full, article.group > div:first-child { border: 1px solid #d4af37; transition: box-shadow .4s, transform .4s; }
+a.group:hover .rounded-t-full, article.group:hover > div:first-child { box-shadow: 0 14px 30px rgb(154 111 15 / .35); transform: translateY(-8px); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
