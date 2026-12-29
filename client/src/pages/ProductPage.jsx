@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { API, useProducts } from '../api'
 import ProductCard from '../components/ProductCard'
 import { useCart } from '../cart'
+import Heart from '../components/Heart'
 
 function Details({ product: p }) {
   const photos = [p.image, p.hoverImage].filter(Boolean)
@@ -52,7 +53,10 @@ function Details({ product: p }) {
           )}
         </div>
         <div>
-          <h1 className="font-display text-4xl md:text-5xl">{p.name}</h1>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="font-display text-4xl md:text-5xl">{p.name}</h1>
+            <Heart id={p._id} />
+          </div>
           <p className="mt-4 text-2xl">৳{p.price} {p.oldPrice > p.price && <s className="ml-3 text-lg text-taupe">৳{p.oldPrice}</s>}</p>
           <p className="mt-3">{p.stock > 0 ? 'In stock' : 'Sold out'}</p>
           {p.sizes?.length > 0 && (

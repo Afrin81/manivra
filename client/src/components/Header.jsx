@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart'
+import { useWishlist } from '../wishlist'
 import { useSettings } from '../settings'
 import { shop, categories } from '../siteData'
 
@@ -16,6 +17,7 @@ const icons = {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { count } = useCart()
+  const { ids } = useWishlist()
   const { offer } = useSettings()
   const navigate = useNavigate()
   const [note, setNote] = useState('')
@@ -47,11 +49,12 @@ export default function Header() {
           <div className="order-last flex w-full justify-end gap-4 md:w-auto">
             {Object.entries(icons).map(([label, path]) => (
               <button key={label} aria-label={label} title={label}
-                onClick={() => (label === 'Cart' || label === 'Search' ? (setNote(''), navigate(`/${label.toLowerCase()}`)) : setNote(`${label} is coming soon`))}
+                onClick={() => (label !== 'Account' ? (setNote(''), navigate(`/${label.toLowerCase()}`)) : setNote(`${label} is coming soon`))}
                 className="relative cursor-pointer transition hover:-translate-y-0.5 hover:text-gold">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d={path} />
                 </svg>
+                {label === 'Wishlist' && ids.length > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-espresso px-1.5 text-xs text-ivory">{ids.length}</span>}
                 {label === 'Cart' && count > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-espresso px-1.5 text-xs text-ivory">{count}</span>}
               </button>
             ))}

@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import WishlistPage from './pages/WishlistPage'
+import { WishlistProvider } from './wishlist'
 import InfoPage from './pages/InfoPage'
 import AdminSettings from './pages/AdminSettings'
 import { SettingsProvider } from './settings'
@@ -30,6 +32,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <SettingsProvider>
+    <WishlistProvider>
     <CartProvider>
     <BrowserRouter>
       <ScrollToTop />
@@ -40,6 +43,7 @@ export default function App() {
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
           {['about', 'contact', 'returns', 'privacy', 'terms'].map((name) => (
             <Route key={name} path={`/${name}`} element={<InfoPage name={name} />} />
           ))}
@@ -55,6 +59,7 @@ export default function App() {
       <Footer />
     </BrowserRouter>
     </CartProvider>
+    </WishlistProvider>
     </SettingsProvider>
   )
 }

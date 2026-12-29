@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Heart from './Heart'
 const hide = (e) => (e.target.style.display = 'none')
 
 // Products added after this date are marked New
@@ -7,6 +8,7 @@ const newSince = Date.now() - 30 * 24 * 60 * 60 * 1000
 export default function ProductCard({ product: p }) {
   const off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0
   return (
+    <div className="relative">
     <Link to={`/product/${p._id}`} className="block">
     <article className="group transition active:scale-[0.98]">
       <div className="relative aspect-[4/5] overflow-hidden bg-champagne">
@@ -23,9 +25,11 @@ export default function ProductCard({ product: p }) {
           </span>
         )}
       </div>
-      <h3 className="mt-3 font-display text-xl">{p.name}</h3>
+      <h3 className="mt-3 pr-9 font-display text-xl">{p.name}</h3>
       <p>৳{p.price} {off > 0 && <s className="ml-2 text-sm text-taupe">৳{p.oldPrice}</s>}</p>
     </article>
     </Link>
+    <Heart id={p._id} className="absolute bottom-0 right-0" />
+    </div>
   )
 }
