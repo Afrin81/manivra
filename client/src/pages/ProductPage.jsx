@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { API, useProducts } from '../api'
 import ProductCard from '../components/ProductCard'
+import Reviews from '../components/Reviews'
 import { useCategories } from '../categories'
 import { useCart } from '../cart'
 import Heart from '../components/Heart'
@@ -84,6 +85,7 @@ function Details({ product: p }) {
           {p.description && <p className="mt-6 whitespace-pre-line leading-relaxed">{p.description}</p>}
         </div>
       </div>
+      <Reviews productId={p._id} />
       {related.length > 0 && (
         <>
           <h2 className="mb-8 mt-16 text-center font-display text-4xl">You may also like</h2>

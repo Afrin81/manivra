@@ -6,7 +6,7 @@ import PhotoInput from '../components/PhotoInput'
 import { useSettings } from '../settings'
 
 const field = 'mt-1 w-full border border-gold bg-white px-3 py-2'
-const fields = [['phone', 'Phone'], ['email', 'Email'], ['facebook', 'Facebook link (https://…)'], ['instagram', 'Instagram link (https://…)'],
+const fields = [['whatsapp', 'WhatsApp number (01…)'], ['phone', 'Phone'], ['email', 'Email'], ['facebook', 'Facebook link (https://…)'], ['instagram', 'Instagram link (https://…)'], ['tiktok', 'TikTok link (https://…)'],
   ['address', 'Address'], ['footerNote', 'Footer line'], ['storyTitle', 'Story title'], ['storyQuote', 'Story quote']]
 
 function Form({ settings }) {

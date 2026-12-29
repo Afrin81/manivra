@@ -2,9 +2,12 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
 import AdminDashboard from './pages/AdminDashboard'
+import AdminReviews from './pages/AdminReviews'
+import AdminEarnings from './pages/AdminEarnings'
 import AdminContent from './pages/AdminContent'
 import AdminCategories from './pages/AdminCategories'
 import { CategoriesProvider } from './categories'
@@ -61,6 +64,8 @@ export default function App() {
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/reviews" element={<AdminReviews />} />
+          <Route path="/admin/earnings" element={<AdminEarnings />} />
           <Route path="/admin/content" element={<AdminContent />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
           <Route path="/account" element={<AccountPage />} />
@@ -77,7 +82,7 @@ export default function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
       </Main>
-      <ShopOnly><Footer /></ShopOnly>
+      <ShopOnly><Footer /><WhatsAppButton /></ShopOnly>
     </BrowserRouter>
     </CartProvider>
     </WishlistProvider>

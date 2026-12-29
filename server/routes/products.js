@@ -49,6 +49,21 @@ router.put('/:id', async (req, res) => {
   res.json(product)
 })
 
+// One-click changes from the product list
+router.patch('/:id', async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'Product not found' })
+  const { bestSeller, stockChange } = req.body ?? {}
+  const filter = { _id: req.params.id }
+  const update = {}
+  if (typeof bestSeller === 'boolean') update.$set = { bestSeller }
+  if (stockChange === 1 || stockChange === -1) {
+    update.$inc = { stock: stockChange }
+    if (stockChange < 0) filter.stock = { $gt: 0 }
+  }
+  await Product.updateOne(filter, update)
+  res.json({ message: 'Saved' })
+})
+
 router.delete('/:id', async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'Product not found' })
   const old = await Product.findByIdAndDelete(req.params.id)

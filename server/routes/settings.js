@@ -22,9 +22,9 @@ router.put('/content', requireAdmin, async (req, res) => {
   const body = req.body ?? {}
   const text = (value, max) => String(value ?? '').trim().slice(0, max)
   const content = {}
-  const keys = ['logo', 'phone', 'email', 'facebook', 'instagram', 'address', 'footerNote', 'highlights', 'storyTitle', 'storyQuote', 'storyText', 'storyImage']
+  const keys = ['logo', 'tiktok', 'whatsapp', 'phone', 'email', 'facebook', 'instagram', 'address', 'footerNote', 'highlights', 'storyTitle', 'storyQuote', 'storyText', 'storyImage']
   for (const key of keys) content[key] = text(body[key], 600)
-  for (const key of ['facebook', 'instagram']) {
+  for (const key of ['facebook', 'instagram', 'tiktok']) {
     if (content[key] && !content[key].startsWith('https://')) return res.status(400).json({ message: 'Social links must start with https://' })
   }
   content.pages = {}

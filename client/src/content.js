@@ -4,6 +4,8 @@ import { contact, pages } from './info'
 export const defaultContent = {
   logo: '/images/logo.png',
   ...contact,
+  whatsapp: '',
+  tiktok: '',
   footerNote: 'Cash on Delivery across Bangladesh',
   highlights: 'Cash on Delivery\nDelivery all over Bangladesh\nElegant designs for every occasion',
   storyTitle: 'Jewellery with a soul',

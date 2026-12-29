@@ -77,6 +77,14 @@ export default function Admin() {
     if (open) navigate(-1)
   }
 
+  async function quick(p, body) {
+    try {
+      await request(`/api/admin/products/${p._id}`, 'PATCH', body)
+      setProducts(await request('/api/products'))
+      setMessage('')
+    } catch (error) { fail(error) }
+  }
+
   function edit(p) {
     setForm({ ...empty, ...p, oldPrice: p.oldPrice ?? '', sizes: (p.sizes ?? []).join(', ') })
     show()
@@ -172,11 +180,19 @@ export default function Admin() {
           <li key={p._id} className="flex flex-wrap items-center gap-4 p-3">
             <img src={p.image || undefined} alt="" onError={(e) => (e.target.style.visibility = 'hidden')} className="h-16 w-14 bg-champagne object-cover" />
             <div className="min-w-40 flex-1">
-              <p className="font-medium">{p.name} {p.bestSeller && <span className="text-gold" title="Best seller">★</span>}</p>
+              <p className="font-medium">
+                {p.name}
+                <button aria-pressed={Boolean(p.bestSeller)} title="Best seller" aria-label="Best seller" onClick={() => quick(p, { bestSeller: !p.bestSeller })}
+                  className="ml-2 cursor-pointer text-xl text-gold">{p.bestSeller ? '★' : '☆'}</button>
+              </p>
               <p className="text-sm capitalize">{categories.find((c) => c.slug === p.category)?.name ?? p.category} · ৳{p.price}</p>
             </div>
-            <span className={`px-2 py-1 text-xs ${low(p) ? 'bg-espresso text-ivory' : 'bg-champagne'}`}>
-              {p.stock === 0 ? 'Sold out' : `${p.stock} in stock`}
+            <span className="flex items-center gap-1">
+              <button aria-label="Reduce stock" className="h-7 w-7 cursor-pointer border border-gold" onClick={() => quick(p, { stockChange: -1 })}>−</button>
+              <span className={`min-w-20 px-2 py-1 text-center text-xs ${low(p) ? 'bg-espresso text-ivory' : 'bg-champagne'}`}>
+                {p.stock === 0 ? 'Sold out' : `${p.stock} in stock`}
+              </span>
+              <button aria-label="Add stock" className="h-7 w-7 cursor-pointer border border-gold" onClick={() => quick(p, { stockChange: 1 })}>+</button>
             </span>
             <button className="cursor-pointer border border-gold px-3 py-1 text-sm" onClick={() => edit(p)}>Edit</button>
             <button className="cursor-pointer text-sm underline" onClick={() => remove(p)}>Delete</button>

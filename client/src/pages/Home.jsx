@@ -4,6 +4,8 @@ import { useCategories } from '../categories'
 import { useSettings } from '../settings'
 import ProductGrid from '../components/ProductGrid'
 import ProductCard from '../components/ProductCard'
+import Story from '../components/Story'
+import { Stars, useReviews } from '../components/Reviews'
 import { useProducts } from '../api'
 
 const hide = (e) => (e.target.style.display = 'none')
@@ -30,6 +32,7 @@ function Reveal({ label, title, children }) {
 export default function Home() {
   const { slides, content } = useSettings()
   const { categories } = useCategories()
+  const reviews = useReviews()
   const best = useProducts().products.filter((p) => p.bestSeller).slice(0, 8)
   const [index, setCurrent] = useState(0)
   const current = index % slides.length
@@ -88,39 +91,21 @@ export default function Home() {
       <Reveal label="Just in" title="New arrivals">
         <ProductGrid limit={8} />
       </Reveal>
+      <Story content={content} categories={categories} />
 
-      <Reveal label="Our story" title={content.storyTitle}>
-        <div className="grid items-center gap-14 md:grid-cols-2">
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="rounded-t-full border border-gold p-3">
-              <div className="aspect-[3/4] overflow-hidden rounded-t-full bg-champagne">
-                <img src={content.storyImage || undefined} alt="" onError={hide} className="h-full w-full object-cover transition duration-[1.5s] hover:scale-110" />
-              </div>
-            </div>
-            <svg viewBox="0 0 120 120" aria-hidden="true" className="seal absolute -bottom-8 -right-3 h-32 w-32 rounded-full bg-espresso shadow-xl">
-              <path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none" />
-              <text fill="#f8e7a1" fontSize="10.5"><textPath href="#ring" textLength="272">✦ CHOSEN WITH LOVE ✦ MANIVRA</textPath></text>
-              <text x="60" y="69" textAnchor="middle" fill="#d4af37" fontSize="26">✦</text>
-            </svg>
+      {reviews.length > 0 && (
+        <Reveal label="Kind words" title="What our customers say">
+          <div className="grid gap-4 md:grid-cols-3">
+            {reviews.slice(0, 3).map((r) => (
+              <figure key={r._id} className="rounded-2xl border border-gold bg-white p-6 text-center">
+                <Stars value={r.rating} />
+                <blockquote className="mt-3 font-display text-xl italic">{r.text}</blockquote>
+                <figcaption className="mt-3 text-sm text-taupe">{r.name} · {r.productName}</figcaption>
+              </figure>
+            ))}
           </div>
-          <div className="text-center md:text-left">
-            <span aria-hidden="true" className="font-display text-8xl leading-none text-gold">“</span>
-            <p className="-mt-6 font-display text-4xl italic leading-tight md:text-5xl">{content.storyQuote}</p>
-            <p className="mt-6 leading-relaxed">{content.storyText}</p>
-            <ul className="mt-8 border-t border-gold">
-              {categories.slice(0, 5).map((c, i) => (
-                <li key={c.slug} className="border-b border-gold">
-                  <Link to={`/category/${c.slug}`} className="group flex items-center gap-4 py-3 transition-all hover:bg-champagne hover:px-3">
-                    <span className="text-xs text-gold">0{i + 1}</span>
-                    <span className="font-display text-2xl">{c.name}</span>
-                    <span className="ml-auto transition group-hover:translate-x-2">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      )}
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 
-const links = [['/admin/dashboard', 'Dashboard'], ['/admin/orders', 'Orders'], ['/admin', 'Products'],
-  ['/admin/categories', 'Categories'], ['/admin/content', 'Content'], ['/admin/settings', 'Settings']]
+const links = [['/admin/dashboard', 'Dashboard'], ['/admin/orders', 'Orders'], ['/admin/earnings', 'Earnings'], ['/admin', 'Products'],
+  ['/admin/categories', 'Categories'], ['/admin/reviews', 'Reviews'], ['/admin/content', 'Content'], ['/admin/settings', 'Settings']]
 
 // Sidebar on computers, top bar on phones
 export default function AdminNav() {
