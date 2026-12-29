@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { API, useProducts } from '../api'
 import ProductCard from '../components/ProductCard'
+import { useCategories } from '../categories'
 import { useCart } from '../cart'
 import Heart from '../components/Heart'
 
@@ -14,6 +15,7 @@ function Details({ product: p }) {
   const related = products.filter((item) => item._id !== p._id).slice(0, 4)
 
   const { add } = useCart()
+  const categoryName = useCategories().categories.find((c) => c.slug === p.category)?.name ?? p.category
   const [size, setSize] = useState('')
   const [qty, setQty] = useState(1)
   const [note, setNote] = useState('')
@@ -32,7 +34,7 @@ function Details({ product: p }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <p className="mb-6 text-sm">
-        <Link to="/">Home</Link> / <Link to={`/category/${p.category}`} className="capitalize">{p.category}</Link> / {p.name}
+        <Link to="/">Home</Link> / <Link to={`/category/${p.category}`} className="capitalize">{categoryName}</Link> / {p.name}
       </p>
       <div className="grid gap-8 md:grid-cols-2">
         <div>

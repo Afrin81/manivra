@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
-import { shop, categories } from '../siteData'
+import { shop } from '../siteData'
+import { useCategories } from '../categories'
 import { pages } from '../info'
 
 export default function Footer() {
+  const { categories } = useCategories()
   return (
     <footer className="mt-20 px-4 py-12">
       <div className="mx-auto grid max-w-6xl gap-8 text-center sm:grid-cols-3 sm:text-left">

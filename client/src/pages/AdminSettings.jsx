@@ -1,13 +1,16 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
 import { useSettings } from '../settings'
+import { useCategories } from '../categories'
+import AdminNav from '../components/AdminNav'
 
 const field = 'mt-1 w-full border border-gold bg-white px-3 py-2'
 
 function Form({ settings }) {
   const navigate = useNavigate()
+  const { categories } = useCategories()
   const [form, setForm] = useState(() => ({
     offer: settings.offer, inside: settings.inside, outside: settings.outside,
     slides: [0, 1, 2].map((i) => settings.slides[i] ?? { image: '', title: '', link: '/category/necklace' }),
@@ -50,10 +53,8 @@ function Form({ settings }) {
 
   return (
     <form onSubmit={save} className="mx-auto max-w-3xl space-y-4 px-4 py-12">
-      <div className="flex justify-between gap-3">
-        <h1 className="font-display text-4xl">Settings</h1>
-        <Link to="/admin" className="underline">Products</Link>
-      </div>
+      <AdminNav />
+      <h1 className="font-display text-4xl">Settings</h1>
       {input('offer', 'Offer bar text')}
       {input('inside', 'Delivery inside Dhaka (৳)', 'number')}
       {input('outside', 'Delivery outside Dhaka (৳)', 'number')}
@@ -65,7 +66,7 @@ function Form({ settings }) {
           <label className="block text-sm">Headline<input maxLength="80" value={s.title} onChange={(e) => slide(i, 'title', e.target.value)} className={field} /></label>
           <label className="block text-sm">Button opens
             <select value={s.link} onChange={(e) => slide(i, 'link', e.target.value)} className={field}>
-              {['necklace', 'bangles', 'earrings', 'rings', 'bracelet'].map((c) => <option key={c} value={`/category/${c}`}>{c}</option>)}
+              {categories.map((c) => <option key={c.slug} value={`/category/${c.slug}`}>{c.name}</option>)}
             </select>
           </label>
           <button type="button" className="cursor-pointer text-sm underline" onClick={() => { slide(i, 'image', ''); slide(i, 'title', '') }}>Clear banner</button>

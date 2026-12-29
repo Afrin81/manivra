@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
+import AdminNav from '../components/AdminNav'
 
 const empty = { description: '', sizes: '', name: '', category: '', price: '', oldPrice: '', stock: '', image: '', hoverImage: '' }
 const labels = { name: 'Product name', price: 'Price (৳)', oldPrice: 'Old price (optional)', stock: 'Stock' }
@@ -112,14 +113,10 @@ export default function Admin() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-12">
+      <AdminNav />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-4xl">Products</h1>
-        <div className="flex items-center gap-5">
-          {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
-          <Link to="/admin/orders" className="underline">Orders</Link>
-          <Link to="/admin/settings" className="underline">Settings</Link>
-          <button className="cursor-pointer underline" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin/login', { replace: true }) }}>Log out</button>
-        </div>
+        {!open && <button className="cursor-pointer bg-espresso px-5 py-2 text-ivory" onClick={add}>+ Add product</button>}
       </div>
       {message && <p role="status" className="mt-4 border border-gold bg-white p-3">{message}</p>}
 
@@ -172,7 +169,7 @@ export default function Admin() {
             <img src={p.image || undefined} alt="" className="h-16 w-14 bg-champagne object-cover" />
             <div className="min-w-40 flex-1">
               <p className="font-medium">{p.name}</p>
-              <p className="text-sm capitalize">{p.category} · ৳{p.price}</p>
+              <p className="text-sm capitalize">{categories.find((c) => c.slug === p.category)?.name ?? p.category} · ৳{p.price}</p>
             </div>
             <span className={`px-2 py-1 text-xs ${low(p) ? 'bg-espresso text-ivory' : 'bg-champagne'}`}>
               {p.stock === 0 ? 'Sold out' : `${p.stock} in stock`}

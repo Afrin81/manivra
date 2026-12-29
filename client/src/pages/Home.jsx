@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { categories } from '../siteData'
+import { useCategories } from '../categories'
 import { useSettings } from '../settings'
 import ProductGrid from '../components/ProductGrid'
 
@@ -27,6 +27,7 @@ function Reveal({ label, title, children }) {
 
 export default function Home() {
   const { slides } = useSettings()
+  const { categories } = useCategories()
   const [index, setCurrent] = useState(0)
   const current = index % slides.length
   useEffect(() => {

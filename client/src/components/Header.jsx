@@ -3,7 +3,8 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart'
 import { useWishlist } from '../wishlist'
 import { useSettings } from '../settings'
-import { shop, categories } from '../siteData'
+import { shop } from '../siteData'
+import { useCategories } from '../categories'
 
 const linkStyle = 'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gold after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100'
 
@@ -17,6 +18,7 @@ const icons = {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { count } = useCart()
+  const { categories } = useCategories()
   const { ids } = useWishlist()
   const { offer } = useSettings()
   const navigate = useNavigate()
@@ -37,7 +39,7 @@ export default function Header() {
           <button className="border border-espresso px-3 py-1 md:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? 'Close' : 'Menu'}
           </button>
-          <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 md:flex md:w-auto md:flex-row md:gap-8`}>
+          <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 md:flex md:w-auto md:max-w-xl md:flex-row md:flex-wrap md:justify-center md:gap-8`}>
             {categories.map((c) => (
               <NavLink key={c.slug} to={`/category/${c.slug}`} onClick={() => setOpen(false)}
                 className={({ isActive }) => `${linkStyle} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0'}`}>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { API } from '../api'
+import AdminNav from '../components/AdminNav'
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
 const NEXT = { pending: ['confirmed', 'Confirm order'], confirmed: ['shipped', 'Mark shipped'], shipped: ['delivered', 'Mark delivered'] }
@@ -53,12 +54,10 @@ export default function AdminOrders() {
 
   return (
     <section className="mx-auto min-h-[60vh] max-w-4xl px-4 py-12">
+      <AdminNav />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-4xl">Orders</h1>
-        <div className="flex gap-5">
-          <Link to="/admin" className="underline">Products</Link>
-          <button className="cursor-pointer underline" onClick={load}>Refresh</button>
-        </div>
+        <button className="cursor-pointer underline" onClick={load}>Refresh</button>
       </div>
       {message && <p role="status" className="mt-4 border border-gold bg-white p-3">{message}</p>}
       <div className="mt-6 flex flex-wrap gap-2">
