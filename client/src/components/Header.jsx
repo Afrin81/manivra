@@ -45,7 +45,7 @@ export default function Header() {
           <div className="order-last flex w-full justify-end gap-4 md:w-auto">
             {Object.entries(icons).map(([label, path]) => (
               <button key={label} aria-label={label} title={label}
-                onClick={() => (label === 'Cart' ? (setNote(''), navigate('/cart')) : setNote(`${label} is coming soon`))}
+                onClick={() => (label === 'Cart' || label === 'Search' ? (setNote(''), navigate(`/${label.toLowerCase()}`)) : setNote(`${label} is coming soon`))}
                 className="relative cursor-pointer transition hover:-translate-y-0.5 hover:text-gold">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d={path} />

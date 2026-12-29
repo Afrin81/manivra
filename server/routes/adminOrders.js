@@ -2,6 +2,7 @@ import { Router } from 'express'
 import Order from '../models/Order.js'
 import Product from '../models/Product.js'
 import { requireAdmin } from './auth.js'
+import { sendToSheet } from '../sheet.js'
 
 // Which status can follow which
 const NEXT = {
@@ -27,6 +28,7 @@ router.patch('/:id', async (req, res) => {
   if (status === 'cancelled') {
     await Promise.all(order.items.map((i) => Product.updateOne({ _id: i.productId }, { $inc: { stock: i.qty } })))
   }
+  sendToSheet(order)
   res.json(order)
 })
 

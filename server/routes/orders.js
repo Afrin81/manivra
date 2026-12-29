@@ -1,7 +1,8 @@
 import { Router } from 'express'
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 import Order, { Counter } from '../models/Order.js'
 import Product from '../models/Product.js'
+import { sendToSheet } from '../sheet.js'
 
 const DELIVERY = { inside: 70, outside: 120 }
 const router = Router()
@@ -46,6 +47,7 @@ router.post('/', limiter, async (req, res) => {
       orderNo: counter.value, name, phone, address, note: text(body.note, 300), area: body.area,
       items, subtotal, deliveryCharge, total: subtotal + deliveryCharge,
     })
+    sendToSheet(order) // no waiting, so checkout stays fast
     // Details for the customer's order slip
     const { orderNo, createdAt, total } = order
     res.status(201).json({ orderNo, createdAt, name, phone, address, items, subtotal, deliveryCharge, total })

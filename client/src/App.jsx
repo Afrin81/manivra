@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import SearchPage from './pages/SearchPage'
 import CheckoutPage from './pages/CheckoutPage'
 import OrderSuccess from './pages/OrderSuccess'
 import { CartProvider } from './cart'
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="/admin" element={<Admin />} />
