@@ -25,7 +25,11 @@ export default function CheckoutPage() {
     try {
       const res = await fetch(`${API}/api/orders`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          // Signed-in customers see the order in their account
+          Authorization: `Bearer ${localStorage.getItem('userToken')}`,
+        },
         body: JSON.stringify({ ...form, items: items.map(({ id, size, qty }) => ({ id, size, qty })) }),
       })
       const data = await res.json()

@@ -19,7 +19,7 @@ export default function OrderSuccess() {
       const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
       const scale = Math.min(190 / node.offsetWidth, 277 / node.offsetHeight)
       pdf.addImage(image, 'PNG', 10, 10, node.offsetWidth * scale, node.offsetHeight * scale)
-      pdf.save(`${shop.name}-order-${order.orderNo}.pdf`)
+      pdf.save(`${shop.name}-${order.code}.pdf`)
     } catch {
       setError('Could not download. Please take a screenshot of your slip.')
     }
@@ -45,7 +45,7 @@ export default function OrderSuccess() {
           </div>
           <div className="text-right text-sm">
             <h1 className="font-display text-2xl">Order slip</h1>
-            <p>Order #{order.orderNo}</p>
+            <p>Order {order.code}</p>
             <p>{new Date(order.createdAt).toLocaleString('en-GB')}</p>
           </div>
         </div>

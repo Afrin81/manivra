@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit'
 import Order, { Counter } from '../models/Order.js'
 import Product from '../models/Product.js'
 import Settings from '../models/Settings.js'
+import { readUser } from './account.js'
 import { sendToSheet } from '../sheet.js'
 
 const DELIVERY = { inside: 70, outside: 120 }
@@ -46,13 +47,13 @@ router.post('/', limiter, async (req, res) => {
     const deliveryCharge = saved?.[body.area] ?? DELIVERY[body.area]
     const counter = await Counter.findByIdAndUpdate('order', { $inc: { value: 1 } }, { upsert: true, returnDocument: 'after' })
     const order = await Order.create({
-      orderNo: counter.value, name, phone, address, note: text(body.note, 300), area: body.area,
+      userId: readUser(req)?.id, orderNo: counter.value, name, phone, address, note: text(body.note, 300), area: body.area,
       items, subtotal, deliveryCharge, total: subtotal + deliveryCharge,
     })
     sendToSheet(order) // no waiting, so checkout stays fast
     // Details for the customer's order slip
-    const { orderNo, createdAt, total } = order
-    res.status(201).json({ orderNo, createdAt, name, phone, address, items, subtotal, deliveryCharge, total })
+    const { code, createdAt, total } = order
+    res.status(201).json({ code, createdAt, name, phone, address, items, subtotal, deliveryCharge, total })
   } catch (error) {
     await restore()
     throw error

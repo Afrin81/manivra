@@ -20,7 +20,6 @@ export default function Header() {
   const { ids } = useWishlist()
   const { offer } = useSettings()
   const navigate = useNavigate()
-  const [note, setNote] = useState('')
   const [hasLogo, setHasLogo] = useState(true)
   return (
     <>
@@ -49,7 +48,7 @@ export default function Header() {
           <div className="order-last flex w-full justify-end gap-4 md:w-auto">
             {Object.entries(icons).map(([label, path]) => (
               <button key={label} aria-label={label} title={label}
-                onClick={() => (label !== 'Account' ? (setNote(''), navigate(`/${label.toLowerCase()}`)) : setNote(`${label} is coming soon`))}
+                onClick={() => (navigate(`/${label.toLowerCase()}`))}
                 className="relative cursor-pointer transition hover:-translate-y-0.5 hover:text-gold">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d={path} />
@@ -60,8 +59,7 @@ export default function Header() {
             ))}
           </div>
         </div>
-        {note && <p role="status" className="pb-2 text-center text-sm text-taupe">{note}</p>}
-      </header>
+              </header>
     </>
   )
 }

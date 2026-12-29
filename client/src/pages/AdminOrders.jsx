@@ -46,7 +46,7 @@ export default function AdminOrders() {
   const term = search.trim().replace('#', '').toLowerCase()
   // A search looks through every status
   const found = orders.filter((o) => (term
-    ? String(o.orderNo) === term || o.phone.includes(term) || o.name.toLowerCase().includes(term)
+    ? String(o.orderNo) === term || o.code.toLowerCase().includes(term) || o.phone.includes(term) || o.name.toLowerCase().includes(term)
     : o.status === tab))
   const pages = Math.max(1, Math.ceil(found.length / 10))
   const current = Math.min(page, pages)
@@ -69,13 +69,13 @@ export default function AdminOrders() {
           </button>
         ))}
       </div>
-      <input type="search" aria-label="Search orders" placeholder="Search order number, phone or name" value={search}
+      <input type="search" aria-label="Search orders" placeholder="Search number, code, phone or name" value={search}
         onChange={(e) => { setSearch(e.target.value); setPage(1) }} className="mt-4 w-full border border-gold bg-white px-3 py-2" />
 
       {found.slice((current - 1) * 10, current * 10).map((o) => (
         <article key={o._id} className="mt-4 border border-gold bg-white p-4">
           <div className="flex flex-wrap justify-between gap-2">
-            <p className="font-medium">#{o.orderNo} · {o.name} · <a className="underline" href={`tel:${o.phone}`}>{o.phone}</a></p>
+            <p className="font-medium">#{o.orderNo} ({o.code}) · {o.name} · <a className="underline" href={`tel:${o.phone}`}>{o.phone}</a></p>
             <p className="text-sm capitalize">{o.status} · {new Date(o.createdAt).toLocaleString('en-GB')}</p>
           </div>
           <p className="mt-2 text-sm">{o.address} ({o.area} Dhaka){o.note && ` · Note: ${o.note}`}</p>

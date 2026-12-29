@@ -7,6 +7,7 @@ import authRouter from './routes/auth.js'
 import adminProducts from './routes/products.js'
 import uploads from './routes/uploads.js'
 import orders from './routes/orders.js'
+import account from './routes/account.js'
 import settings from './routes/settings.js'
 import adminOrders from './routes/adminOrders.js'
 
@@ -19,6 +20,7 @@ app.use('/api/auth', authRouter)
 app.use('/api/admin/products', adminProducts)
 app.use('/api/admin/uploads', uploads)
 app.use('/api/orders', orders)
+app.use('/api/account', account)
 app.use('/api/settings', settings)
 app.use('/api/admin/orders', adminOrders)
 

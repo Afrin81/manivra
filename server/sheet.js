@@ -19,6 +19,7 @@ export async function sendToSheet(order) {
           order.total,
           order.status,
           order.note,
+          order.code,
         ],
       }),
       signal: AbortSignal.timeout(15000),
