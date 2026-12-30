@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCategories } from '../categories'
 import { useSettings } from '../settings'
-import ProductGrid from '../components/ProductGrid'
 import ProductCard from '../components/ProductCard'
 import Story from '../components/Story'
 import { Stars, useReviews } from '../components/Reviews'
@@ -33,7 +32,9 @@ export default function Home() {
   const { slides, content } = useSettings()
   const { categories } = useCategories()
   const reviews = useReviews()
-  const best = useProducts().products.filter((p) => p.bestSeller).slice(0, 8)
+  const { products } = useProducts()
+  const best = products.filter((p) => p.bestSeller)
+  const fresh = products.filter((p) => p.newArrival)
   const [index, setCurrent] = useState(0)
   const current = index % slides.length
   useEffect(() => {
@@ -80,17 +81,31 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {best.length > 0 && (
-        <Reveal label="Most loved" title="Best sellers">
+      {fresh.length > 0 && (
+        <Reveal label="Just in" title="New arrivals">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {best.map((p) => <ProductCard key={p._id} product={p} />)}
+            {fresh.slice(0, 8).map((p) => <ProductCard key={p._id} product={p} />)}
           </div>
+          {fresh.length > 8 && (
+            <p className="mt-10 text-center">
+              <Link to="/new-arrivals" className="inline-block bg-espresso px-10 py-3 text-ivory">View all</Link>
+            </p>
+          )}
         </Reveal>
       )}
 
-      <Reveal label="Just in" title="New arrivals">
-        <ProductGrid limit={8} />
-      </Reveal>
+      {best.length > 0 && (
+        <Reveal label="Most loved" title="Best sellers">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {best.slice(0, 8).map((p) => <ProductCard key={p._id} product={p} />)}
+          </div>
+          {best.length > 8 && (
+            <p className="mt-10 text-center">
+              <Link to="/best-sellers" className="inline-block bg-espresso px-10 py-3 text-ivory">View all</Link>
+            </p>
+          )}
+        </Reveal>
+      )}
       <Story content={content} categories={categories} />
 
       {reviews.length > 0 && (

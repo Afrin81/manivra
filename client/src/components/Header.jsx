@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { FaChevronDown } from 'react-icons/fa6'
+import { shop } from '../siteData'
 import { useCart } from '../cart'
 import { useWishlist } from '../wishlist'
 import { useSettings } from '../settings'
-import { shop } from '../siteData'
 import { useCategories } from '../categories'
-
-const linkStyle = 'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gold after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100'
 
 const icons = {
   Search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16 16l4 4',
@@ -14,54 +13,68 @@ const icons = {
   Wishlist: 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z',
   Cart: 'M5 8h14l-1 12H6L5 8ZM9 10V7a3 3 0 0 1 6 0v3',
 }
+const style = ({ isActive }) => `py-2 text-sm uppercase tracking-widest transition hover:text-gold ${isActive ? 'text-gold' : ''}`
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
-  const { count } = useCart()
-  const { categories } = useCategories()
-  const { ids } = useWishlist()
-  const { offer, content } = useSettings()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
-  const [hasLogo, setHasLogo] = useState(true)
+  const { offer, content } = useSettings()
+  const { categories } = useCategories()
+  const { count } = useCart()
+  const { ids } = useWishlist()
+  // Menus remember the page they were opened on, so they close on a new page
+  const [menuAt, setMenu] = useState(null)
+  const [dropAt, setDrop] = useState(null)
+  const menu = menuAt === pathname
+  const drop = dropAt === pathname
+  const counts = { Cart: count, Wishlist: ids.length }
+
+  const close = () => { setMenu(null); setDrop(null) }
+
   return (
     <>
       <p className="bg-espresso px-4 py-2 text-center text-sm text-ivory">{offer}</p>
-      <header className="sticky top-0 z-20 border-b border-champagne bg-ivory/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-champagne bg-ivory">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-1.5">
-          <Link to="/" aria-label={shop.name} className="block">
-            {hasLogo ? (
-              <img src={content.logo} alt={shop.name} onError={() => setHasLogo(false)}
-                className="h-14 w-auto transition duration-300 hover:scale-105 md:h-[68px]" />
-            ) : (
-              <span className="font-display text-4xl">{shop.name}</span>
-            )}
-          </Link>
-          <button className="border border-espresso px-3 py-1 md:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? 'Close' : 'Menu'}
+          <Link to="/" aria-label={shop.name}><img src={content.logo} alt={shop.name} className="h-14 w-auto md:h-[68px]" /></Link>
+
+          <button className="ml-auto border border-espresso px-3 py-1 md:hidden" aria-expanded={menu} onClick={() => setMenu(menu ? null : pathname)}>
+            {menu ? 'Close' : 'Menu'}
           </button>
-          <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col items-start gap-3 md:flex md:w-auto md:max-w-xl md:flex-row md:flex-wrap md:justify-center md:gap-8`}>
-            {categories.map((c) => (
-              <NavLink key={c.slug} to={`/category/${c.slug}`} onClick={() => setOpen(false)}
-                className={({ isActive }) => `${linkStyle} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0'}`}>
-                {c.name}
-              </NavLink>
-            ))}
+
+          <nav className={`${menu ? 'flex' : 'hidden'} order-last w-full flex-col items-start gap-2 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-9`}>
+            <NavLink to="/" end onClick={close} className={style}>Home</NavLink>
+            <div className="relative w-full md:w-auto" onMouseLeave={() => setDrop(null)}
+              onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setDrop(pathname)}>
+              <button aria-expanded={drop} onClick={() => setDrop(drop ? null : pathname)}
+                className="flex cursor-pointer items-center gap-2 py-2 text-sm uppercase tracking-widest hover:text-gold">
+                Shop <FaChevronDown className={`text-xs transition ${drop ? 'rotate-180' : ''}`} />
+              </button>
+              {drop && (
+                <div className="w-full md:absolute md:left-1/2 md:top-full md:w-56 md:-translate-x-1/2 md:pt-2">
+                  <div className="flex flex-col border-gold bg-white py-2 md:border md:shadow-xl">
+                    {[{ name: 'All products', to: '/shop' }, ...categories.map((c) => ({ name: c.name, to: `/category/${c.slug}` }))].map((item) => (
+                      <Link key={item.to} to={item.to} onClick={close} className="px-5 py-2.5 transition hover:bg-champagne hover:pl-7">{item.name}</Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <NavLink to="/new-arrivals" onClick={close} className={style}>New Arrivals</NavLink>
+            <NavLink to="/best-sellers" onClick={close} className={style}>Best Sellers</NavLink>
           </nav>
-          <div className="order-last flex w-full justify-end gap-4 md:w-auto">
+
+          <div className="flex gap-4">
             {Object.entries(icons).map(([label, path]) => (
-              <button key={label} aria-label={label} title={label}
-                onClick={() => (navigate(`/${label.toLowerCase()}`))}
+              <button key={label} aria-label={label} title={label} onClick={() => navigate(`/${label.toLowerCase()}`)}
                 className="relative cursor-pointer transition hover:-translate-y-0.5 hover:text-gold">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d={path} />
-                </svg>
-                {label === 'Wishlist' && ids.length > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-espresso px-1.5 text-xs text-ivory">{ids.length}</span>}
-                {label === 'Cart' && count > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-espresso px-1.5 text-xs text-ivory">{count}</span>}
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={path} /></svg>
+                {counts[label] > 0 && <span className="absolute -right-2 -top-2 rounded-full bg-espresso px-1.5 text-xs text-ivory">{counts[label]}</span>}
               </button>
             ))}
           </div>
         </div>
-              </header>
+      </header>
     </>
   )
 }

@@ -38,9 +38,9 @@ export default function AdminLogin() {
   return (
     <form onSubmit={handleSubmit} className="mx-auto max-w-sm space-y-4 px-4 py-20">
       <h1 className="text-center font-display text-4xl">Admin login</h1>
-      <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
+      <input type="email" name="admin-email" autoComplete="off" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
       <div className="relative">
-        <input type={show ? 'text' : 'password'} required placeholder="Password" value={password}
+        <input type={show ? 'text' : 'password'} name="admin-password" autoComplete="new-password" required placeholder="Password" value={password}
           onChange={(e) => setPassword(e.target.value)} className={`${field} pr-20`} />
         <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 cursor-pointer px-4">
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">

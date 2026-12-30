@@ -8,7 +8,7 @@ import { useCart } from '../cart'
 import Heart from '../components/Heart'
 
 function Details({ product: p }) {
-  const photos = [p.image, p.hoverImage].filter(Boolean)
+  const photos = [p.image, p.hoverImage, ...(p.images ?? [])].filter(Boolean)
   const [photo, setPhoto] = useState(photos[0])
   const [zoom, setZoom] = useState(false)
   const [origin, setOrigin] = useState('center')
@@ -45,7 +45,7 @@ function Details({ product: p }) {
               className={`h-full w-full object-cover transition-transform duration-500 ${zoom ? 'scale-[2.2]' : ''}`} />
           </div>
           {photos.length > 1 && (
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex flex-wrap gap-3">
               {photos.map((src, i) => (
                 <button key={src} aria-label={`Photo ${i + 1}`} onClick={() => setPhoto(src)}
                   className={`h-24 w-20 cursor-pointer border-2 ${photo === src ? 'border-gold' : 'border-transparent'}`}>
@@ -86,6 +86,9 @@ function Details({ product: p }) {
         </div>
       </div>
       <Reviews productId={p._id} />
+      <p className="mt-12 text-center">
+        <Link to={`/category/${p.category}`} className="inline-block border border-gold px-8 py-3">View all {categoryName}</Link>
+      </p>
       {related.length > 0 && (
         <>
           <h2 className="mb-8 mt-16 text-center font-display text-4xl">You may also like</h2>

@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 import Home from './pages/Home'
 import CartPage from './pages/CartPage'
+import ListPage from './pages/ListPage'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminReviews from './pages/AdminReviews'
 import AdminEarnings from './pages/AdminEarnings'
@@ -63,6 +64,9 @@ export default function App() {
           <Route path="/category/:slug" element={<Category />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/shop" element={<ListPage type="shop" />} />
+          <Route path="/new-arrivals" element={<ListPage key="new" type="new" />} />
+          <Route path="/best-sellers" element={<ListPage key="best" type="best" />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/reviews" element={<AdminReviews />} />
           <Route path="/admin/earnings" element={<AdminEarnings />} />

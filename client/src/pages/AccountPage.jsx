@@ -17,6 +17,10 @@ export default function AccountPage() {
     localStorage.removeItem('userToken')
     setToken(null)
     setUser(null)
+    // Leave nothing behind for the next person
+    setForm({ name: '', email: '', password: '' })
+    setShow(false)
+    setMessage('')
   }
 
   useEffect(() => {
@@ -46,6 +50,7 @@ export default function AccountPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.message)
       localStorage.setItem('userToken', data.token)
+      setForm({ name: '', email: '', password: '' })
       setToken(data.token)
     } catch (error) { setMessage(error.message) }
     setBusy(false)

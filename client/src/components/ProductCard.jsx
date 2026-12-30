@@ -3,8 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../cart'
 import Heart from './Heart'
 
-// Products added after this date are marked New
-const newSince = Date.now() - 30 * 24 * 60 * 60 * 1000
 const hide = (e) => (e.target.style.display = 'none')
 const badge = 'rounded-full px-3 py-1 text-xs font-medium'
 
@@ -34,14 +32,14 @@ export default function ProductCard({ product: p }) {
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {off > 0 && <span className={`${badge} bg-espresso text-ivory`}>−{off}%</span>}
           {p.bestSeller && <span className={`${badge} bg-gold text-espresso`}>★ Best seller</span>}
-          {new Date(p.createdAt).getTime() > newSince && <span className={`${badge} bg-ivory text-espresso`}>New</span>}
+          {p.newArrival && <span className={`${badge} bg-ivory text-espresso`}>New</span>}
           {soldOut && <span className={`${badge} bg-taupe text-white`}>Sold out</span>}
         </div>
         <Heart id={p._id} className="absolute right-3 top-3 rounded-full bg-white/90 p-2 shadow" />
         {/* Always visible on phones, slides up on computers */}
         <div className="absolute inset-x-2 bottom-3 flex justify-center gap-2 transition duration-500 [@media(hover:hover)]:translate-y-20 [@media(hover:hover)]:group-hover/card:translate-y-0 [@media(hover:hover)]:group-focus-within/card:translate-y-0">
           <button onClick={quickAdd} disabled={soldOut} className="cursor-pointer rounded-full bg-espresso px-4 py-2 text-xs text-ivory shadow-lg transition hover:bg-black disabled:cursor-default disabled:bg-taupe sm:px-6 sm:text-sm">
-            {soldOut ? 'Sold out' : added ? 'Added ✓' : hasSizes ? 'Choose size' : 'Add to cart'}
+            {soldOut ? 'Sold out' : added ? 'Added ✓' : 'Add to cart'}
           </button>
           <Link to={page} aria-label={`View ${p.name}`} className="grid h-9 w-9 shrink-0 place-items-center self-center rounded-full bg-white shadow-lg transition hover:bg-gold">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">

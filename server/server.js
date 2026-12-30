@@ -1,5 +1,6 @@
 import express from 'express'
 import cors from 'cors'
+import helmet from 'helmet'
 import { connectDB } from './db.js'
 import Category from './models/Category.js'
 import Product from './models/Product.js'
@@ -14,6 +15,13 @@ import settings from './routes/settings.js'
 import adminOrders from './routes/adminOrders.js'
 
 const app = express()
+// Refuse to start with a missing or weak login secret
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error('JWT_SECRET in .env must be at least 32 characters')
+  process.exit(1)
+}
+
+app.use(helmet()) // safety headers
 app.set('trust proxy', 1) // the host sits in front of the server
 // Online, only your own website may call the server
 app.use(cors({ origin: process.env.CLIENT_URL || true }))
@@ -49,7 +57,7 @@ app.get('/api/products/:id', async (req, res) => {
 
 app.use((error, req, res, next) => {
   console.error(error)
-  res.status(500).json({ message: 'Something went wrong' })
+  res.status(error.status || 500).json({ message: 'Something went wrong' })
 })
 
 try {

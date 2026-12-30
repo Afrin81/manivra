@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import PhotoInput from '../components/PhotoInput'
+import MorePhotos from '../components/MorePhotos'
 import AdminNav from '../components/AdminNav'
 
-const empty = { bestSeller: false, description: '', sizes: '', name: '', category: '', price: '', oldPrice: '', stock: '', image: '', hoverImage: '' }
+const empty = { newArrival: false, images: [], bestSeller: false, description: '', sizes: '', name: '', category: '', price: '', oldPrice: '', stock: '', image: '', hoverImage: '' }
 const labels = { name: 'Product name', price: 'Price (৳)', oldPrice: 'Old price (optional)', stock: 'Stock' }
 const field = 'w-full border border-gold bg-white px-3 py-2'
 
@@ -151,11 +152,17 @@ export default function Admin() {
             <input type="checkbox" checked={Boolean(form.bestSeller)} onChange={(e) => setForm({ ...form, bestSeller: e.target.checked })} />
             ★ Mark as Best seller
           </label>
+          <label className="flex cursor-pointer items-center gap-3 border border-gold bg-white p-3 sm:col-span-2">
+            <input type="checkbox" checked={Boolean(form.newArrival)} onChange={(e) => setForm({ ...form, newArrival: e.target.checked })} />
+            Show in New Arrivals
+          </label>
           <div className="grid grid-cols-2 gap-3 sm:col-span-2">
             {[['image', 'Main photo'], ['hoverImage', 'Second photo (shows on hover)']].map(([key, label]) => (
               <PhotoInput key={key} label={label} value={form[key]} category={form.category} request={request}
                 onUpload={(url) => setForm((f) => ({ ...f, [key]: url }))} onBusy={setBusy} onError={setMessage} />
             ))}
+            <MorePhotos photos={form.images ?? []} category={form.category} request={request} onBusy={setBusy} onMessage={setMessage}
+              onChange={(update) => setForm((f) => ({ ...f, images: update(f.images ?? []) }))} />
           </div>
           <div className="flex items-center gap-5">
             <button disabled={busy} className="cursor-pointer bg-espresso px-6 py-2 text-ivory">{busy ? 'Please wait…' : form._id ? 'Update product' : 'Save product'}</button>
@@ -184,6 +191,8 @@ export default function Admin() {
                 {p.name}
                 <button aria-pressed={Boolean(p.bestSeller)} title="Best seller" aria-label="Best seller" onClick={() => quick(p, { bestSeller: !p.bestSeller })}
                   className="ml-2 cursor-pointer text-xl text-gold">{p.bestSeller ? '★' : '☆'}</button>
+                <button aria-pressed={Boolean(p.newArrival)} title="Show in New Arrivals" onClick={() => quick(p, { newArrival: !p.newArrival })}
+                  className={`ml-3 cursor-pointer rounded-full border border-gold px-2 py-0.5 text-xs ${p.newArrival ? 'bg-espresso text-ivory' : ''}`}>New</button>
               </p>
               <p className="text-sm capitalize">{categories.find((c) => c.slug === p.category)?.name ?? p.category} · ৳{p.price}</p>
             </div>

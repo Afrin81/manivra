@@ -8,6 +8,8 @@ const productSchema = new mongoose.Schema({
   stock: { type: Number, default: 0, min: 0 },
   description: { type: String, maxlength: 3000 },
   sizes: [String],
+  images: [String],
+  newArrival: { type: Boolean, default: false },
   bestSeller: { type: Boolean, default: false },
   image: String,
   hoverImage: String,

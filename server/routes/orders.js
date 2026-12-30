@@ -25,6 +25,8 @@ router.post('/', limiter, async (req, res) => {
   if (!Object.hasOwn(DELIVERY, body.area)) return fail('Choose a delivery area')
   if (!cart.length) return fail('Your cart is empty')
 
+  if (cart.some((line) => Number(line?.qty) > 10)) return fail('You can order up to 10 of each item. For more, please contact us.')
+
   const items = []
   const restore = () => Promise.all(items.map((i) => Product.updateOne({ _id: i.productId }, { $inc: { stock: i.qty } })))
 
