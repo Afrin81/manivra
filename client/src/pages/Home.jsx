@@ -48,7 +48,7 @@ export default function Home() {
         {slides.map((s, i) => (
           <div key={i} inert={i !== current}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === current ? 'opacity-100' : 'opacity-0'}`}>
-            <img src={s.image} alt="" onError={hide} className="h-full w-full object-cover" />
+            <img key={s.image} src={s.image} alt="" onError={hide} className="h-full w-full object-cover" />
             <div className="hero-text absolute inset-0 flex flex-col items-start justify-center px-6 md:px-24">
               <p className="mb-3 text-sm text-[#f8e7a1]">✦ The Manivra collection</p>
               <h1 className="max-w-xl font-display text-5xl italic text-ivory md:text-7xl">{s.title}</h1>
@@ -73,7 +73,7 @@ export default function Home() {
           {categories.map((c) => (
             <Link key={c.slug} to={`/category/${c.slug}`} className="group text-center">
               <div className="aspect-[3/4] overflow-hidden rounded-t-full border border-gold bg-champagne">
-                <img src={c.image} alt="" onError={hide} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <img key={c.image} src={c.image} alt="" onError={hide} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
               </div>
               <p className="mt-3 font-display text-2xl">{c.name}</p>
             </Link>
